@@ -1,0 +1,45 @@
+---
+title: "Biomedical Database Quality Report"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+params:
+  patients: NULL
+  audit: NULL
+---
+
+```{r setup, include=FALSE}
+library(dplyr); library(ggplot2); library(DT)
+source("R/quality.R")
+patients <- params$patients
+audit <- params$audit
+q <- calculate_quality_metrics(patients)
+```
+
+# Executive summary
+
+This report describes the current state of the biomedical admissions database at the time of generation: `r Sys.time()`.
+
+```{r}
+knitr::kable(q$summary)
+```
+
+# Completeness by field
+
+```{r}
+ggplot(q$completeness, aes(x = reorder(field, completeness), y = completeness)) +
+  geom_col() + coord_flip() + ylim(0, 100) + theme_minimal() + labs(x = NULL, y = "Completeness (%)")
+```
+
+# Records requiring review
+
+```{r}
+knitr::kable(head(q$flags %>% filter(quality_status == "Review required"), 25))
+```
+
+# Audit traceability
+
+```{r}
+knitr::kable(head(audit, 25))
+```

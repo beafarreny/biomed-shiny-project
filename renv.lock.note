@@ -1,0 +1,1 @@
+For a formal GitHub submission, run renv::init() after installing the packages listed in README.md.

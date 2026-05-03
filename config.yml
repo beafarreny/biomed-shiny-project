@@ -1,0 +1,12 @@
+default:
+  database_backend: sqlite
+  sqlite_path: data/hospital_admissions.sqlite
+  csv_path: data/Hospital_Admissions_ULTIMATE.csv
+
+postgres:
+  database_backend: postgres
+  host: !expr Sys.getenv("PGHOST", "localhost")
+  port: !expr as.integer(Sys.getenv("PGPORT", "5432"))
+  dbname: !expr Sys.getenv("PGDATABASE", "hospital_admissions")
+  user: !expr Sys.getenv("PGUSER", "postgres")
+  password: !expr Sys.getenv("PGPASSWORD", "")

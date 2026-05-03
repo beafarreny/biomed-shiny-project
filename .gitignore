@@ -1,0 +1,13 @@
+.Rhistory
+.RData
+.Rapp.history
+.Ruserdata
+.Rproj.user/
+*.Rproj
+data/*.sqlite
+reports/generated/*.html
+reports/generated/*.pdf
+.DS_Store
+.Renviron
+renv/library/
+renv/staging/
